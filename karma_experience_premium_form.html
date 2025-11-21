@@ -1,0 +1,539 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Karma Experience — Exclusive Phuket Luxury Offer</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --glass: rgba(255,255,255,0.06);
+    --glass-2: rgba(255,255,255,0.12);
+    --accent: linear-gradient(90deg,#7ee8fa,#80ffdb);
+    --neon: rgba(160,255,255,0.95);
+    --card-w: 720px;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    min-height:100vh;
+    font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;
+    background: radial-gradient(1200px 600px at 10% 10%, rgba(255,255,255,0.04), transparent 10%),
+                radial-gradient(1000px 500px at 90% 90%, rgba(255,255,255,0.03), transparent 10%),
+                linear-gradient(135deg,#071A52 0%, #0b4a6f 40%, #5b2fa8 100%);
+    overflow-y:auto;
+  }
+
+  /* Animated liquid waves in background */
+  .wave-bg {
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:0;
+  }
+  .wave {
+    position:absolute;
+    width:200%;
+    height:400px;
+    left:-50%;
+    background: radial-gradient(circle at 20% 30%, rgba(255,255,255,0.03), transparent 20%),
+                linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    filter: blur(36px) saturate(120%);
+    transform-origin:center;
+    opacity:0.6;
+    animation: floatWave 18s linear infinite;
+    mix-blend-mode:overlay;
+  }
+  .wave.w1 { top:10%; animation-duration:20s; background: linear-gradient(90deg,#2b7da8,#7e4acb); opacity:0.18; }
+  .wave.w2 { top:65%; animation-duration:26s; background: linear-gradient(90deg,#1b9fd3,#3b6fe0); opacity:0.12; }
+
+  @keyframes floatWave {
+    0% { transform: translateX(-10%) translateY(0) rotate(0deg) scale(1); }
+    50% { transform: translateX(10%) translateY(6%) rotate(2deg) scale(1.05); }
+    100% { transform: translateX(-10%) translateY(0) rotate(0deg) scale(1); }
+  }
+
+  /* Center stage */
+  .stage {
+    position:relative;
+    z-index:5;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:48px 20px;
+    min-height:100vh;
+  }
+
+  /* Floating glass card */
+  .card {
+    width: min(var(--card-w), 94%);
+    background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+    border-radius:20px;
+    padding:28px;
+    box-shadow: 0 10px 40px rgba(3,6,23,0.6), inset 0 1px 0 rgba(255,255,255,0.02);
+    border: 1px solid rgba(255,255,255,0.06);
+    backdrop-filter: blur(10px) saturate(120%);
+    transform-style:preserve-3d;
+    animation: hoverFloat 6s ease-in-out infinite;
+  }
+  @keyframes hoverFloat {
+    0% { transform: translateY(0px) rotateX(0.2deg); }
+    50%{ transform: translateY(-8px) rotateX(0.2deg); }
+    100%{ transform: translateY(0px) rotateX(0.2deg); }
+  }
+
+  .header {
+    display:flex;
+    align-items:center;
+    gap:18px;
+    margin-bottom:8px;
+  }
+  .logo {
+    width:78px;
+    height:78px;
+    display:block;
+    border-radius:14px;
+    padding:8px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.00));
+    box-shadow: 0 6px 18px rgba(1,1,1,0.35);
+    transform-origin:center;
+    animation: logoBob 5s ease-in-out infinite;
+  }
+  @keyframes logoBob {
+    0% { transform: translateY(0) rotate(-1deg); }
+    50%{ transform: translateY(-6px) rotate(1deg); }
+    100%{ transform: translateY(0) rotate(-1deg); }
+  }
+  .title {
+    color:white;
+  }
+  .title h1{
+    margin:0;
+    font-size:20px;
+    letter-spacing:0.2px;
+    font-weight:700;
+  }
+  .title p{
+    margin:0;
+    opacity:0.9;
+    font-size:13px;
+  }
+
+  /* Form layout */
+  form { margin-top:12px; display:grid; grid-template-columns: 1fr 1fr; gap:14px; }
+  .full { grid-column: 1 / -1; }
+  label {
+    display:block;
+    color:rgba(255,255,255,0.9);
+    font-weight:600;
+    font-size:13px;
+    margin-bottom:8px;
+  }
+
+  /* Input container for ripple */
+  .input-wrap {
+    position:relative;
+    border-radius:12px;
+    overflow:visible;
+  }
+  input[type="text"], input[type="email"], input[type="date"], textarea {
+    width:100%;
+    padding:14px 16px;
+    border-radius:10px;
+    border: none;
+    background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));
+    color:white;
+    font-size:14px;
+    outline:none;
+    box-shadow: inset 0 -6px 18px rgba(255,255,255,0.01);
+    transition: transform .25s cubic-bezier(.2,.9,.3,1), box-shadow .25s, border-radius .2s;
+  }
+  textarea { min-height:70px; resize:vertical; padding-top:12px; }
+
+  /* liquid underline / neon line */
+  .line {
+    position:absolute;
+    left:14px;
+    right:14px;
+    bottom:8px;
+    height:3px;
+    border-radius:6px;
+    background: linear-gradient(90deg, rgba(255,255,255,0.03) 0%, rgba(255,255,255,0.02) 100%);
+    overflow:hidden;
+  }
+  .line::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    transform:translateX(-120%);
+    background: linear-gradient(90deg,#9be7ff,#7ef0d2,#a07bff);
+    filter:blur(10px) saturate(150%);
+    animation: flow 3.6s linear infinite;
+  }
+  @keyframes flow {
+    0%{ transform: translateX(-120%); }
+    50%{ transform: translateX(0%); }
+    100%{ transform: translateX(120%); }
+  }
+
+  /* ripple circle effect */
+  .ripple {
+    position:absolute;
+    border-radius:50%;
+    transform: translate(-50%,-50%) scale(0.1);
+    opacity:0.9;
+    pointer-events:none;
+    background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.22), rgba(120,210,255,0.06));
+    filter: blur(6px);
+    animation: rippleAnim 0.9s cubic-bezier(.2,.8,.2,1) forwards;
+  }
+  @keyframes rippleAnim {
+    to { transform: translate(-50%,-50%) scale(6); opacity:0; }
+  }
+
+  /* focus styles */
+  input:focus, textarea:focus {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(0,0,0,0.45), 0 0 18px rgba(126,232,250,0.08);
+    border-radius:12px;
+  }
+
+  /* small note text */
+  .note { grid-column:1/-1; color: #ffdede; font-size:13px; margin-top:6px; }
+
+  /* submit button */
+  .actions { grid-column:1/-1; display:flex; gap:12px; align-items:center; margin-top:6px; }
+  .btn {
+    padding:14px 18px;
+    border-radius:12px;
+    border:none;
+    background: linear-gradient(90deg,#b8fff4,#86e1ff);
+    font-weight:700;
+    color:#003642;
+    cursor:pointer;
+    flex:1;
+    box-shadow: 0 10px 30px rgba(124,233,255,0.12);
+    transform-origin:center;
+    transition: transform .18s cubic-bezier(.2,.9,.3,1);
+    position:relative;
+    overflow:hidden;
+  }
+  .btn:active { transform: scale(.98) translateY(1px); }
+  .btn .shine {
+    position:absolute; inset:0; pointer-events:none; mix-blend-mode:screen; opacity:0.5;
+    background: linear-gradient(120deg, rgba(255,255,255,0.15), rgba(255,255,255,0.02));
+    transform: translateX(-40%);
+    transition: transform .9s ease;
+  }
+  .btn:hover .shine { transform: translateX(20%); }
+
+  /* output box */
+  .output {
+    margin-top:18px;
+    background: linear-gradient(180deg, rgba(0,0,0,0.12), rgba(255,255,255,0.02));
+    padding:16px;
+    border-radius:12px;
+    color:white;
+    border:1px solid rgba(255,255,255,0.04);
+    display:none;
+  }
+
+  /* small screens */
+  @media (max-width:760px){
+    form { grid-template-columns:1fr; }
+    .logo{ width:64px; height:64px; }
+  }
+
+</style>
+</head>
+<body>
+  <div class="wave-bg" aria-hidden="true">
+    <div class="wave w1"></div>
+    <div class="wave w2"></div>
+  </div>
+
+  <div class="stage">
+    <div class="card" role="main" aria-labelledby="head">
+      <div class="header">
+        <!-- Use the uploaded K logo file path -->
+        <img class="logo" src="/mnt/data/A_logo_design_showcases_a_capital_letter_&quot;K&quot;_in_a_.png" alt="Karma K logo">
+        <div class="title">
+          <h1 id="head">Exclusive Phuket Luxury Offer!!</h1>
+          <p>Fill your details to reserve — Karma Experience</p>
+        </div>
+      </div>
+
+      <form id="customerForm" autocomplete="on" novalidate>
+        <div class="full">
+          <label for="fullName">Your Full Name</label>
+          <div class="input-wrap">
+            <input id="fullName" type="text" required placeholder="e.g. Noor Mohammed">
+            <div class="line"></div>
+          </div>
+        </div>
+
+        <div>
+          <label for="dob">Date of Birth</label>
+          <div class="input-wrap">
+            <input id="dob" type="date" required>
+            <div class="line"></div>
+          </div>
+        </div>
+
+        <div>
+          <label for="wifeName">Your Wife's Name</label>
+          <div class="input-wrap">
+            <input id="wifeName" type="text" placeholder="Wife's full name">
+            <div class="line"></div>
+          </div>
+        </div>
+
+        <div>
+          <label for="wifeDob">Wife Date of Birth</label>
+          <div class="input-wrap">
+            <input id="wifeDob" type="date">
+            <div class="line"></div>
+          </div>
+        </div>
+
+        <div class="full">
+          <label for="childrenNames">Your Children's Name(s)</label>
+          <div class="input-wrap">
+            <textarea id="childrenNames" placeholder="Comma separated names"></textarea>
+            <div class="line"></div>
+          </div>
+        </div>
+
+        <div>
+          <label for="childrenAge">Their Age(s)</label>
+          <div class="input-wrap">
+            <textarea id="childrenAge" placeholder="Comma separated ages"></textarea>
+            <div class="line"></div>
+          </div>
+        </div>
+
+        <div class="full">
+          <label for="address">Address with Pin Code</label>
+          <div class="input-wrap">
+            <textarea id="address" required placeholder="Full address, city, PIN"></textarea>
+            <div class="line"></div>
+          </div>
+        </div>
+
+        <div>
+          <label for="contact">Two Contact Numbers</label>
+          <div class="input-wrap">
+            <input id="contact" type="text" required placeholder="Primary, Secondary">
+            <div class="line"></div>
+          </div>
+        </div>
+
+        <div>
+          <label for="occupation">Occupation With Designation</label>
+          <div class="input-wrap">
+            <input id="occupation" type="text" required placeholder="e.g. Manager - Sales">
+            <div class="line"></div>
+          </div>
+        </div>
+
+        <div>
+          <label for="email">Email ID</label>
+          <div class="input-wrap">
+            <input id="email" type="email" required placeholder="example@mail.com">
+            <div class="line"></div>
+          </div>
+        </div>
+
+        <div>
+          <label for="travelDates">Travel Dates</label>
+          <div class="input-wrap">
+            <input id="travelDates" type="text" required placeholder="e.g. 03 Dec 2025 - 07 Dec 2025">
+            <div class="line"></div>
+          </div>
+        </div>
+
+        <div class="full note">Note: Primary applicant age must be between <strong>30</strong> and <strong>60</strong>. We'll calculate from DOB.</div>
+
+        <div class="actions full">
+          <button class="btn" id="submitBtn" type="submit" aria-live="polite">
+            Submit Details
+            <span class="shine"></span>
+          </button>
+        </div>
+      </form>
+
+      <div class="output" id="outputBox" role="status" aria-live="polite"></div>
+    </div>
+  </div>
+
+<script>
+(function(){
+  // Utilities
+  const form = document.getElementById('customerForm');
+  const output = document.getElementById('outputBox');
+  const submitBtn = document.getElementById('submitBtn');
+
+  // Create ripple on focus / click
+  function createRipple(event){
+    const wrap = event.currentTarget;
+    const rect = wrap.getBoundingClientRect();
+    const r = document.createElement('span');
+    r.className = 'ripple';
+    const x = (event.clientX || rect.left + rect.width/2) - rect.left;
+    const y = (event.clientY || rect.top + rect.height/2) - rect.top;
+    r.style.left = x + 'px';
+    r.style.top = y + 'px';
+    wrap.appendChild(r);
+    setTimeout(()=> r.remove(), 900);
+  }
+
+  document.querySelectorAll('.input-wrap').forEach(w=>{
+    w.addEventListener('click', function(e){
+      const inp = this.querySelector('input,textarea');
+      if(inp) inp.focus();
+    });
+    w.addEventListener('mousedown', createRipple);
+    // keyboard focus ripple
+    const inp = w.querySelector('input,textarea');
+    inp && inp.addEventListener('focus', function(e){
+      // programmatic center ripple
+      const evt = { currentTarget: w, clientX: w.getBoundingClientRect().left + w.offsetWidth/2, clientY: w.getBoundingClientRect().top + w.offsetHeight/2 };
+      createRipple(evt);
+    });
+  });
+
+  // DOB validation for age between 30 and 60
+  function calculateAge(dobStr){
+    if(!dobStr) return null;
+    const dob = new Date(dobStr);
+    if(isNaN(dob)) return null;
+    const today = new Date();
+    let age = today.getFullYear() - dob.getFullYear();
+    const m = today.getMonth() - dob.getMonth();
+    if (m < 0 || (m === 0 && today.getDate() < dob.getDate())) age--;
+    return age;
+  }
+
+  function validateForm(values){
+    const errors = [];
+    const age = calculateAge(values.dob);
+    if(age === null) errors.push('Invalid DOB');
+    else if(age < 30 || age > 60) errors.push('Primary applicant age must be between 30 and 60. Detected: ' + age);
+    if(!values.fullName) errors.push('Full name required');
+    if(!values.contact) errors.push('Contact numbers required');
+    if(!values.email) errors.push('Email required');
+    return { valid: errors.length === 0, errors, age };
+  }
+
+  // Save/Load to localStorage (so user doesn't lose entered data)
+  const STORAGE_KEY = 'karma_form_draft_v1';
+  function saveDraft(data){
+    try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch(e){}
+  }
+  function loadDraft(){
+    try{
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if(!raw) return null;
+      return JSON.parse(raw);
+    }catch(e){ return null; }
+  }
+
+  // Fill form from draft if available
+  const draft = loadDraft();
+  if(draft){
+    Object.keys(draft).forEach(k=>{
+      const el = document.getElementById(k);
+      if(el) el.value = draft[k];
+    });
+  }
+
+  // auto save on change
+  document.querySelectorAll('#customerForm input, #customerForm textarea').forEach(el=>{
+    el.addEventListener('input', function(){
+      const current = gatherValues();
+      saveDraft(current);
+    });
+  });
+
+  function gatherValues(){
+    return {
+      fullName: document.getElementById('fullName').value.trim(),
+      dob: document.getElementById('dob').value,
+      wifeName: document.getElementById('wifeName').value.trim(),
+      wifeDob: document.getElementById('wifeDob').value,
+      childrenNames: document.getElementById('childrenNames').value.trim(),
+      childrenAge: document.getElementById('childrenAge').value.trim(),
+      address: document.getElementById('address').value.trim(),
+      contact: document.getElementById('contact').value.trim(),
+      occupation: document.getElementById('occupation').value.trim(),
+      email: document.getElementById('email').value.trim(),
+      travelDates: document.getElementById('travelDates').value.trim()
+    };
+  }
+
+  // On submit
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    submitBtn.disabled = true;
+    submitBtn.style.opacity = 0.8;
+
+    const values = gatherValues();
+    const validation = validateForm(values);
+    if(!validation.valid){
+      output.style.display = 'block';
+      output.innerHTML = '<strong style="color:#ffdede">Please fix these issues:</strong><ul style="margin-top:8px;color:#ffdede;">' + validation.errors.map(x=>'<li>'+x+'</li>').join('') + '</ul>';
+      submitBtn.disabled = false;
+      submitBtn.style.opacity = 1;
+      return;
+    }
+
+    // Format output nicely
+    const age = validation.age;
+    const html = `
+      <div><strong>Full Name:</strong> ${escapeHtml(values.fullName)}</div>
+      <div><strong>Age (Calculated):</strong> ${age}</div>
+      <div><strong>Date of Birth:</strong> ${escapeHtml(values.dob)}</div>
+      <div><strong>Wife Name:</strong> ${escapeHtml(values.wifeName)}</div>
+      <div><strong>Wife DOB:</strong> ${escapeHtml(values.wifeDob)}</div>
+      <div><strong>Children Names:</strong> ${escapeHtml(values.childrenNames)}</div>
+      <div><strong>Children Ages:</strong> ${escapeHtml(values.childrenAge)}</div>
+      <div><strong>Address:</strong> ${escapeHtml(values.address)}</div>
+      <div><strong>Contact Numbers:</strong> ${escapeHtml(values.contact)}</div>
+      <div><strong>Occupation:</strong> ${escapeHtml(values.occupation)}</div>
+      <div><strong>Email:</strong> ${escapeHtml(values.email)}</div>
+      <div><strong>Travel Dates:</strong> ${escapeHtml(values.travelDates)}</div>
+      <div style="margin-top:10px;color:#c8ffd9">Data saved locally. Use the provided link to upload to your systems or share with your team.</div>
+    `;
+    output.style.display = 'block';
+    output.innerHTML = html;
+
+    // Optionally: prepare downloadable JSON for upload / record
+    const blob = new Blob([JSON.stringify(values, null, 2)], {type:'application/json'});
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = (values.fullName || 'customer')+'_karma_details.json';
+    link.textContent = 'Download JSON';
+    link.style.display = 'inline-block';
+    link.style.marginTop = '10px';
+    link.style.color = '#bfffdc';
+    output.appendChild(link);
+
+    // clear submit state
+    submitBtn.disabled = false;
+    submitBtn.style.opacity = 1;
+
+    // keep draft (or clear localStorage if you prefer)
+    // localStorage.removeItem(STORAGE_KEY);
+  });
+
+  // small helper
+  function escapeHtml(s){
+    if(!s) return '';
+    return s.replace(/[&<>"']/g, function(m){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]; });
+  }
+
+})();
+</script>
+</body>
+</html>
